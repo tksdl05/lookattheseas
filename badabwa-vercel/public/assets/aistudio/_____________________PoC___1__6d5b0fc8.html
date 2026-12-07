@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바다봐! – 맞춤 해안 관광지 추천 (PoC)</title>
+<style>
+:root{--navy:#164E63;--teal:#0891B2;--or:#FF8A65;--bg:#fff;--fg:#17313b;--mut:#5d7480;--card:#fff;--line:#e3dccf;--sand:#F5EFE6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f26;--fg:#e8f1f4;--mut:#9db3bc;--card:#14303a;--line:#26434e;--sand:#10272f}}
+:root[data-theme="dark"]{--bg:#0d1f26;--fg:#e8f1f4;--mut:#9db3bc;--card:#14303a;--line:#26434e;--sand:#10272f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55}
+button{font:inherit;cursor:pointer}h1,h2,h3{margin:0;line-height:1.3}small,.mut{color:var(--mut)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--fg);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}nav a:hover{background:var(--sand)}
+nav .logo{font-weight:800;color:var(--teal);font-size:20px;margin-right:10px}
+.btn{border:0;border-radius:999px;padding:12px 22px;background:var(--navy);color:#fff;font-weight:700}
+.btn.o{background:var(--or);color:#3a1608}.btn.g{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden}.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;padding-top:90px;padding-bottom:100px}.hero h1{font-size:clamp(28px,5vw,46px);max-width:620px}.hero p{max-width:520px;margin:14px 0 26px;opacity:.95}
+section{padding:40px 0}.sec h2{font-size:22px;margin-bottom:4px}.sec>p{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.img{position:relative;height:150px}.img svg{width:100%;height:100%;display:block}
+.bd{position:absolute;left:10px;top:10px;background:var(--or);color:#3a1608;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.rk{position:absolute;right:50px;top:10px;background:#fff;color:var(--navy);font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.fv{position:absolute;right:10px;top:8px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#d6452b;font-size:17px}
+.cb{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.row{display:flex;justify-content:space-between;gap:8px}
+.score b{font-size:26px;color:var(--teal)}.score span{font-size:12px;color:var(--mut)}
+.wx{font-size:13px;background:var(--sand);border-radius:8px;padding:8px 10px}.rs{font-size:13.5px}
+.tg{font-size:12.5px;color:var(--teal)}.acts{display:flex;gap:8px;margin-top:auto}.acts .btn{padding:8px 14px;font-size:14px;flex:1}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 16px;border-radius:999px;margin:4px 6px 4px 0}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.tag{display:inline-block;background:var(--sand);padding:3px 11px;border-radius:999px;font-size:13px;margin:2px 4px 2px 0}
+.pg{height:6px;background:var(--sand);border-radius:6px;margin:10px 0 24px}.pg i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.demo{font-size:12.5px;background:var(--sand);border-left:3px solid var(--or);padding:8px 12px;border-radius:6px;margin:10px 0}
+.bar{height:9px;background:var(--sand);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+select,input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.kb{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--navy);color:#fff}.kb.e{background:var(--or);color:#3a1608}
+.wv{animation:wv 7s linear infinite}.wv.b{animation-duration:11s;animation-direction:reverse}.wv2{animation:wv2 5s linear infinite}
+@keyframes wv{to{transform:translateX(-400px)}}@keyframes wv2{to{transform:translateX(-200px)}}
+.jump{animation:jump 5s ease-in-out infinite}.sp{transform-box:fill-box;transform-origin:center;animation:sp 5s ease-out infinite}
+@keyframes jump{0%{transform:translate(-150px,100px) rotate(-55deg);opacity:0}12%{opacity:1}50%{transform:translate(0,-80px) rotate(0)}88%{opacity:1}100%{transform:translate(150px,100px) rotate(55deg);opacity:0}}
+@keyframes sp{0%,10%{opacity:0;transform:scale(.3)}25%{opacity:.9;transform:scale(1)}45%,100%{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.wv,.wv2,.jump,.sp,.bb{animation:none}}
+/* ===== 낚시 게임 감성 테마: 선명한 블루 + 글래스 투명도 ===== */
+:root:root:root{--bg:#06245f;--fg:#eef8ff;--mut:#b4d4ee;--card:rgba(255,255,255,.13);--line:rgba(255,255,255,.3);--sand:rgba(255,255,255,.14);color-scheme:dark}
+body{background:linear-gradient(180deg,#0a3fcf 0,#0a62d8 38%,#0891B2 78%,#0b4a63 100%) fixed;min-height:100vh}
+nav{background:rgba(6,36,95,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.22)}
+nav .logo{color:#7DF9FF;font-weight:900;font-style:italic;letter-spacing:-.5px;text-shadow:0 0 14px rgba(34,211,238,.7)}nav a:hover{background:rgba(255,255,255,.16)}
+.hero{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.hero .w{padding-top:110px;padding-bottom:150px}
+.hero h1{font-weight:900;font-style:italic;letter-spacing:-1.5px;text-shadow:0 4px 0 rgba(6,36,95,.55),0 8px 28px rgba(0,20,90,.6)}
+.hero p{text-shadow:0 2px 10px rgba(0,20,90,.7)}
+.hud{position:absolute;right:24px;bottom:70px;max-width:290px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:2px;font-size:13px}
+.hud small{color:#7DF9FF;font-weight:800;letter-spacing:1.5px}.hud b{font-size:19px}
+@media(max-width:760px){.hud{display:none}}
+.bb{animation:bb 6s ease-out infinite}@keyframes bb{0%{transform:translateY(0);opacity:.85}100%{transform:translateY(-130px);opacity:0}}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.32);box-shadow:0 12px 34px rgba(0,25,90,.35);transition:transform .2s}
+.card:hover{transform:translateY(-5px)}
+.img::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(6,36,95,.6));pointer-events:none}
+.score{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);border-radius:12px;padding:2px 10px;text-align:center;align-self:flex-start}
+.score b{color:#fff;text-shadow:0 0 14px #22d3ee,0 0 4px #22d3ee}.tg{color:#7DF9FF}
+.wx{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.bd{background:rgba(255,138,101,.88);backdrop-filter:blur(6px);box-shadow:0 0 14px rgba(255,138,101,.7)}
+.fv,.rk{background:rgba(255,255,255,.82);backdrop-filter:blur(6px)}
+.btn{background:linear-gradient(135deg,#22b8e0,#0b5fd0);color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(0,60,160,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.o{background:linear-gradient(135deg,#ffb085,#FF6F4A);color:#3a1608;box-shadow:0 0 22px rgba(255,138,101,.65),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.g{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);box-shadow:none;backdrop-filter:blur(8px)}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(8px);font-weight:600}
+.chip.on{background:linear-gradient(135deg,#ffb085,#FF6F4A);color:#3a1608;border-color:#fff;box-shadow:0 0 16px rgba(255,138,101,.7)}
+.tag{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.pg{background:rgba(255,255,255,.2)}.pg i{background:linear-gradient(90deg,#7DF9FF,#FF8A65);box-shadow:0 0 12px #7DF9FF}
+.bar{background:rgba(255,255,255,.18)}.bar i{background:linear-gradient(90deg,#22d3ee,#7DF9FF);box-shadow:0 0 10px #22d3ee}
+.demo{background:rgba(255,255,255,.12);border-left-color:#FF8A65;backdrop-filter:blur(8px)}
+select,input{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff}option{color:#06245f}
+.sec h2,h2{text-shadow:0 2px 12px rgba(0,20,90,.5);font-weight:900}
+.kb{background:rgba(6,36,95,.7)}details{background:rgba(255,255,255,.1);padding:10px 14px;border-radius:12px}
+/* 카드는 가독성을 위해 이전처럼 불투명 화이트 카드로 복원 */
+.card{--fg:#17313b;--mut:#5d7480;--line:#e3dccf;--sand:#F5EFE6;--card:#fff;background:#fff;color:var(--fg);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,25,90,.28)}
+.card .img::after{display:none}
+.card .score{background:none;border:0;padding:0;text-align:right}.card .score b{color:#0891B2;text-shadow:none}
+.card .tg{color:#0891B2}.card .wx{background:#F5EFE6;border:0}
+.card .bd{background:#FF8A65;box-shadow:none;backdrop-filter:none}
+.card .btn{background:#164E63;color:#fff;box-shadow:none}
+.card .btn.g{background:transparent;color:#17313b;border:1px solid #e3dccf;backdrop-filter:none}
+</style></head><body>
+<nav><div class="w"><a class="logo" href="#home">바다봐!</a><a href="#wizard">맞춤 바다 찾기</a><a href="#browse">전국 바다 둘러보기</a><a href="#fav">찜한 여행지 <span id="fc"></span></a><a href="#about">서비스 소개</a></div></nav>
+<main id="app"></main>
+<footer class="w" style="padding:30px 20px"><div class="demo">본 서비스는 PoC 데모입니다. 날씨·적합도·시설·인구감소지역 정보는 모두 <b>데모 데이터</b>이며 실제 검증된 정보가 아닙니다.</div></footer>
+<script>
+const $=s=>document.querySelector(s),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),avg=a=>a.reduce((s,x)=>s+x,0)/(a.length||1);
+const P=['rest','swim','sun','surf','photo','mud','walk','food'];
+const PL={rest:'조용한 휴식·힐링',swim:'해수욕·물놀이',sun:'일출·일몰 감상',surf:'서핑·해양레저',photo:'사진·감성여행',mud:'갯벌·자연 체험',walk:'해안 산책',food:'지역 먹거리 탐방'};
+const VL=['사람이 적고 한적한 바다','활기차고 즐길 거리 많은 바다','자연 그대로의 바다','카페·맛집 많은 바다','편의시설 잘 갖춘 바다'];
+const CL=['혼자','연인','친구','가족','어린아이와 함께','반려동물과 함께'],CT=['혼자','연인과 함께','친구와 함께','가족과 함께','아이와 함께','반려동물과 함께'];
+const CO={E:'동해안',W:'서해안',S:'남해안',J:'제주'};
+const SR={'봄':'2027-04-15','여름':'2027-07-25','가을':'2027-10-15','겨울':'2027-01-15'};
+// id,이름,지역,해안,위도,경도,인구감소(데모),목적[휴식,해수욕,일출몰,서핑,사진,갯벌,산책,먹거리],분위기[한적,활기,자연,카페맛집,편의],동반[혼자,연인,친구,가족,아이,반려],자가용,대중교통,태그,특징,주변|먹거리
+const R=[
+['gn','경포해수욕장','강릉시','E',37.80,128.91,0,'68948098','38599','698875',9,8,'#감성카페 #솔숲 #일출','솔숲과 카페거리가 이어지는 동해 대표 해변','경포대·오죽헌·안목 커피거리|초당순두부·커피'],
+['sc','속초해수욕장','속초시','E',38.19,128.60,0,'57937079','29389','589985',9,8,'#먹거리 #설악 #일출','시장·항구와 가까워 먹거리가 풍부한 해변','속초중앙시장·영금정|닭강정·물회'],
+['bs','해운대해수욕장','부산 해운대구','S',35.159,129.16,0,'39767069','19299','579873',9,9,'#도심바다 #야경 #축제','편의시설과 즐길 거리가 가장 많은 도심 해변','동백섬·미포철길|밀면·돼지국밥'],
+['yy','죽도해수욕장','양양군','E',37.97,128.76,1,'67999067','47596','699546',9,5,'#서핑 #일출 #감성','서핑 문화와 카페가 어우러진 해변','죽도정·서피비치|서핑 체험·생선구이'],
+['gs','송지호해수욕장','고성군','E',38.28,128.54,1,'97928095','92934','887888',8,4,'#한적 #호수 #산책','호수와 바다를 함께 걷는 조용한 해변','송지호 철새관망타워·화진포|막국수·도치알탕'],
+['sch','맹방해수욕장','삼척시','E',37.39,129.20,1,'86948086','83924','887877',8,3,'#유채꽃 #한적 #일출','긴 백사장과 솔숲이 있는 한적한 해변','맹방 유채꽃밭·장호항|대게·곰치국'],
+['uj','망양정해수욕장','울진군','E',36.99,129.41,1,'95939096','91923','896657',8,3,'#일출 #절경 #힐링','관동팔경 망양정 아래 펼쳐진 해변','망양정·성류굴|울진대게·후포항 회'],
+['yd','고래불해수욕장','영덕군','E',36.53,129.42,1,'97938095','92925','887988',7,3,'#소나무숲 #일출 #가족','넓고 완만한 백사장의 가족 친화 해변','블루로드·강구항|영덕대게·물가자미'],
+['ta','꽃지해수욕장','태안군','W',36.50,126.34,1,'87929798','56678','898986',8,6,'#일몰 #갯벌 #사진','할미·할아비바위 너머로 지는 일몰 명소','안면암·꽃지 꽃박람회장|꽃게탕·간장게장'],
+['br','대천해수욕장','보령시','W',36.31,126.51,1,'59836777','29369','579996',9,8,'#머드 #축제 #편의','편의시설이 잘 갖춰진 서해 대표 해변','무창포·대천항|조개구이·꽃게'],
+['sco','춘장대해수욕장','서천군','W',36.17,126.53,1,'86827785','73835','777997',7,4,'#일몰 #솔숲 #가족','완만한 수심과 솔숲 캠핑이 가능한 해변','춘장대 솔밭·서천 갯벌|주꾸미·쭈꾸미샤브'],
+['ba','변산해수욕장','부안군','W',35.62,126.49,1,'85938987','73955','887886',7,4,'#일몰 #갯벌 #채석강','채석강·적벽강과 이어지는 서해 절경','채석강·내소사|백합죽·젓갈 백반'],
+['gc','구시포해수욕장','고창군','W',35.46,126.57,1,'95827985','91913','876997',6,3,'#갯벌 #한적 #일몰','넓은 백사장과 갯벌 체험이 가능한 해변','고창갯벌·선운사|풍천장어·바지락'],
+['sa','우전해수욕장','신안군','W',34.95,126.00,1,'96929894','91922','986767',5,2,'#섬 #고요 #일몰','자은도의 고운 모래와 고요한 풍경','분계해수욕장·퍼플섬|민어회·세발낙지'],
+['wd','신지명사십리해수욕장','완도군','S',34.34,126.82,1,'98828686','83925','888997',5,3,'#명사십리 #해수욕 #섬','12리 고운 모래사장이 이어지는 해변','완도타워·청해진 유적|전복·장어'],
+['gh','남열해돋이해수욕장','고흥군','E',34.52,127.53,1,'86929485','83934','897877',6,3,'#해돋이 #우주 #캠핑','남해 일출 명소와 우주 체험이 가까운 해변','나로우주센터·남열 전망대|유자·갈치'],
+['jh','수문해수욕장','장흥군','S',34.60,126.99,1,'96727786','92924','877997',5,3,'#갯벌 #한적 #가족','조용한 남해 갯벌 해변','정남진 전망대·보림사|한우삼합·키조개'],
+['nh','상주은모래비치','남해군','S',34.74,127.99,1,'88738088','65866','888878',6,4,'#은모래 #보물섬 #먹거리','은빛 모래와 송림이 아름다운 남해 해변','독일마을·보리암|멸치쌈밥·마늘 호떡'],
+['jj','함덕해수욕장','제주시','J',33.54,126.67,0,'89869089','48898','799986',7,5,'#에메랄드빛 #카페 #서우봉','에메랄드빛 바다와 카페가 모인 해변','서우봉·김녕 해안도로|흑돼지·말고기'],
+['hj','협재해수욕장','제주시 한림','J',33.394,126.24,0,'89959088','57987','899986',7,5,'#비양도 #일몰 #사진','비양도를 품은 맑은 바다와 일몰 명소','한림공원·금능해변|해물라면·보말칼국수']];
+const B=R.map(r=>({id:r[0],n:r[1],r:r[2],c:r[3],la:r[4],lo:r[5],d:r[6],p:Object.fromEntries(P.map((k,i)=>[k,+r[7][i]])),v:[...r[8]].map(Number),m:[...r[9]].map(Number),car:r[10],bus:r[11],t:r[12],f:r[13],x:r[14].split('|')}));
+// 바다낙시지수 API(구분,장소코드) 근접 포인트 매핑 - 장소코드는 가이드 실제 값, 매핑 자체는 데모(검증 필요)
+const FP={gn:['선상','강릉항북동(2km)'],sc:['갯바위','외옹치항'],bs:['갯바위','부산동부'],yy:['갯바위','남애항'],gs:['갯바위','아야진항'],sch:['선상','임원항동북동(10km)'],uj:['갯바위','울진 후정'],yd:['갯바위','후포'],ta:['선상','안흥항북측(30km)'],br:['선상','안흥항서측(40km)'],sco:['갯바위','어청도'],ba:['갯바위','모항항'],gc:['갯바위','상왕등도'],sa:['갯바위','비금도'],wd:['갯바위','신지도'],gh:['갯바위','거문도'],jh:['갯바위','신지도'],nh:['갯바위','욕지도'],jj:['갯바위','김녕'],hj:['갯바위','비양도']};
+const FT={E:['볼락','벵에돔','벵에돔','볼락'],W:['우럭','농어','감성돔','우럭'],S:['감성돔','벵에돔','감성돔','볼락'],J:['자리돔','벵에돔','돌돔','벵에돔']};
+P.push('fish');PL.fish='바다낙시';B.forEach(b=>{b.p.fish=FP[b.id][0]==='갯바위'?8:6;b.g=FP[b.id][0];b.fp=FP[b.id][1]});
+const Q0={mode:'date',season:'겨울',start:'2026-12-03',end:'2026-12-05',comp:1,purposes:['walk','photo'],vibes:[],region:'any',move:'any'};
+let Q=load('bb_q',null),F=load('bb_fav',[]),W=null,step=0,view='list',sort='custom';
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* ---- data service layer (실제 API 연동 시 이 모듈만 교체) ---- */
+const API={today:'2026-11-30',horizon:10,
+ kind(iso){const d=(Date.parse(iso)-Date.parse(this.today))/864e5;return d>=0&&d<=this.horizon?'f':'c'},
+ weather(b,iso){const m=+iso.slice(5,7)-1,r=hs(b.id+iso),n=()=>r()-.5,c=b.c;
+  const T=[-.5,1.5,6.5,12.5,17.5,21.5,25,27,22.5,16.5,9.5,2.5],win=m<3||m>10,
+  rain=cl([18,20,25,30,32,42,68,62,42,22,26,20][m]+n()*40,0,100),
+  wind=cl({E:4.5,W:4,S:4,J:6}[c]+(win?2:0)+n()*5,.5,20),
+  wave=cl({E:.9,W:.5,S:.5,J:.8}[c]*(m<3||m>9?1.8:m>5&&m<9?.7:1)+b.p.surf*.04+n()*.7,.1,4),
+  sst=[10,9,10,12,15,18,21,24,24,21,17,13][m]+{E:-1,W:0,S:1,J:2}[c]+n()*1.5;
+  return{temp:T[m]+{E:-.5,W:0,S:1.5,J:3}[c]+n()*5,rain,wind,wave,sst,cloud:cl(rain*.6+30+n()*50,0,100),low:Math.round(6+r()*12),warn:wave>=2.5||wind>=14||rain>=85,k:this.kind(iso),m}}};
+function hs(s){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return((x>>>0)%1000)/1000}}
+function days(q){let s,n;if(q.mode==='date'&&q.start){s=new Date(q.start);n=cl(Math.round((new Date(q.end||q.start)-s)/864e5)+1,1,7)}else{s=new Date(SR[q.season]);s.setUTCDate(s.getUTCDate()-1);n=3}
+ return Array.from({length:n},(_,i)=>{const d=new Date(s);d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10)})}
+const seasonOf=iso=>{const m=+iso.slice(5,7);return m>=3&&m<=5?'봄':m<=8&&m>=6?'여름':m>=9&&m<=11?'가을':'겨울'};
+function act(a,w){if(w.warn&&(a==='swim'||a==='surf'||a==='fish'))return 0;let s;
+ if(a==='swim'){s=100-Math.max(0,26-w.temp)*6-Math.max(0,23-w.sst)*5-w.wave*25-w.rain*.5;if(w.m!==6&&w.m!==7)s=Math.min(s,15)}
+ else if(a==='sun')s=100-Math.abs(w.cloud-35)*.8-w.rain*.6-w.wind;
+ else if(a==='surf')s=100-Math.abs(w.wave-1.5)*30-Math.max(0,w.wind-9)*8-w.rain*.3;
+ else if(a==='mud')s=100-w.rain*.8-w.wind*3-Math.abs(w.temp-18)*1.5;
+ else if(a==='photo')s=100-w.rain*.8-Math.abs(w.cloud-40)*.5;
+ else if(a==='fish')s=100-Math.max(0,w.wave-.8)*35-Math.max(0,w.wind-6)*8-w.rain*.4-Math.abs(w.sst-18)*1.5;
+ else if(a==='food')s=100-w.rain*.5-Math.abs(w.temp-18);
+ else s=100-Math.abs(w.temp-19)*3.5-Math.max(0,w.wind-5)*7-w.rain*.6;
+ return cl(s,0,100)}
+const lab=s=>s>=80?'매우 적합':s>=60?'적합':s>=40?'보통':'부적합';
+function score(b,q){const ds=days(q),ps=q.purposes.length?q.purposes:['walk','rest'],Wx=ds.map(d=>API.weather(b,d)),
+ aw=ps.map(a=>avg(Wx.map(w=>act(a,w)))),pur=avg(ps.map(a=>b.p[a]))/9*30,wea=avg(aw)/100*30,
+ vb=q.vibes.length?avg(q.vibes.map(i=>b.v[i]))/9*20:12,co=b.m[q.comp]/9*15;
+ let acc=5*(q.move==='car'?b.car:q.move==='bus'?b.bus:(b.car+b.bus)/2)/9;const miss=q.region!=='any'&&q.region!==b.c;
+ const tot=Math.round(cl(pur+wea+vb+co+acc-(miss?15:0),0,100));
+ return{b,tot,pur,wea,vb,co,acc,Wx,ds,aw,ps,miss}}
+function rank(q,srt){const L=B.map(b=>score(b,q)).sort((a,b)=>b.tot-a.tot),mx=L[0].tot,tier=L.filter(s=>s.tot>=mx-5).sort((a,b)=>b.b.d-a.b.d||b.tot-a.tot),rest=L.filter(s=>s.tot<mx-5);
+ const top=[...tier,...rest].slice(0,5);top.forEach(s=>{s.boost=s.b.d&&L.some(o=>!o.b.d&&o.tot>s.tot&&o.tot>=mx-5)});
+ const f={custom:null,wea:(a,b)=>b.wea-a.wea,taste:(a,b)=>(b.vb+b.co+b.pur)-(a.vb+a.co+a.pur),reg:(a,b)=>b.b.d-a.b.d||b.tot-a.tot}[srt];
+ if(f)top.sort(f);return top}
+function reason(s,q){const w=s.Wx[0],best=s.ps.map((a,i)=>[a,s.aw[i]]).sort((a,b)=>b[1]-a[1])[0],t=[];
+ t.push(`${PL[best[0]]}에 ${lab(best[1])}한 날씨예요(평균 ${Math.round(avg(s.Wx.map(x=>x.temp)))}℃, 강수확률 ${Math.round(avg(s.Wx.map(x=>x.rain)))}%).`);
+ if(s.b.m[q.comp]>=8)t.push(`${CT[q.comp]} 떠나기 좋은 곳이에요.`);
+ if(s.boost)t.push('비슷한 적합도의 바다 중 아직 덜 알려진 매력을 먼저 소개해요.');
+ if(s.Wx.some(x=>x.warn))t.push('기상 주의 예상일에는 해수욕·서핑을 추천하지 않아요.');return t.join(' ')}
+const FISH='<path d="M0 0L-34-22L-24 0L-34 22Z" fill="#FF8A65"/><path d="M0 0C40-28 100-28 142-2C100 24 40 24 0 0Z" fill="#DCEBF0"/><path d="M0 0C40-28 100-28 142-2C100-9 40-7 0 0Z" fill="#164E63"/><path d="M58-18L74-38L86-16Z" fill="#0891B2"/><path d="M70 12L58 28L86 16Z" fill="#0891B2"/><circle cx="120" cy="-5" r="3.5" fill="#0d1f26"/><path d="M112 -14Q106 0 112 12" stroke="#9db3bc" fill="none" stroke-width="2"/>';
+const CATCH={E:{봄:['도다리','flat','#D9C49A'],여름:['오징어','squid','#F4C7B8'],가을:['방어','fish','#E8D36B'],겨울:['대게','crab','#E4572E']},W:{봄:['주꾸미','octo','#D98C6A'],여름:['민어','fish','#C9CFD4'],가을:['꽃게','crab','#C0503A'],겨울:['숭어','fish','#B8C4C9']},S:{봄:['멸치','fish','#CFE3EA'],여름:['갈치','long','#E3EEF2'],가을:['전어','fish','#D5DDE2'],겨울:['볼락','fish','#E26A4A']},J:{봄:['자리돔','fish','#5B7C99'],여름:['한치','squid','#F4C7B8'],가을:['갈치','long','#E3EEF2'],겨울:['방어','fish','#E8D36B']}};
+function SP(k,c){const d='#164E63';
+ if(k==='crab')return`<ellipse cx="60" cy="0" rx="46" ry="30" fill="${c}"/><path d="M20-20Q-10-50 10-60M100-20Q130-50 110-60" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="48" cy="-8" r="4" fill="#fff"/><circle cx="72" cy="-8" r="4" fill="#fff"/><path d="M16 12L-10 30M24 22L4 44M96 22L116 44M104 12L130 30" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+ if(k==='squid')return`<path d="M50 0L125-16Q165 0 125 16Z" fill="${c}"/><path d="M50 0L-30-10M50 0L-34 0M50 0L-30 10M50 0L-20 20" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="62" cy="-4" r="3.5" fill="${d}"/>`;
+ if(k==='octo')return`<circle cx="90" cy="-4" r="30" fill="${c}"/><path d="M70 22Q50 40 20 30M85 28Q70 52 40 56M100 28Q104 54 80 66M112 22Q140 40 120 62" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="82" cy="-8" r="3.5" fill="${d}"/><circle cx="100" cy="-8" r="3.5" fill="${d}"/>`;
+ const L=k==='long',F=k==='flat',M=k==='marlin',x=L?200:M?170:140,h=L?9:F?34:M?22:26;
+ return`<path d="M0 0L-34-22L-24 0L-34 22Z" fill="#FF8A65"/><path d="M0 0C${x*.3} -${h} ${x*.7} -${h} ${x} -2C${x*.7} ${h} ${x*.3} ${h} 0 0Z" fill="${c}"/><path d="M0 0C${x*.3} -${h} ${x*.7} -${h} ${x} -2C${x*.7} -${h*.35} ${x*.3} -${h*.3} 0 0Z" fill="${d}" opacity=".85"/>${M?'<path d="M168-2L250-12L170 5Z" fill="#164E63"/><path d="M40-18L100-54L120-16Z" fill="#164E63"/>':L?'':'<path d="M58-18L74-38L86-16Z" fill="#0891B2"/>'}<circle cx="${x-20}" cy="-5" r="3.5" fill="#0d1f26"/>`}
+function catchLine(s){const se=seasonOf(s.ds[0]),c=CATCH[s.b.c][se],w=s.Wx[0],t=w.warn?'출조 금지(기상 주의)':(w.wave>=1.5||w.wind>=9||w.rain>=60)?'출조 주의':w.wave<=1&&w.rain<40?'입질 좋은 날씨':'보통';return`<b>${se} 대표 수산물: ${c[0]}</b> · 낚시·조업 여건 ${t} <small>(데모)</small>`}
+/* ---- 바다낙시지수 서비스(GetFcstFishingApiServicev2) : 응답 스키마 그대로 생성/파싱 ---- */
+const ERRM={3:'데이터 없음',10:'잘못된 요청 파라미터',20:'서비스 접근 거부',22:'요청 제한 횟수 초과',30:'등록되지 않은 서비스키',31:'기한 만료된 서비스키'};
+const lv=s=>s>=80?'매우좋음':s>=65?'좋음':s>=45?'보통':s>=25?'나쁨':'매우나쁨';
+const IC={매우좋음:'#0e9f6e',좋음:'#0891B2',보통:'#a8780a',나쁨:'#e8590c',매우나쁨:'#c92a2a'};
+const ib=t=>`<span class="kb" style="background:${IC[t]||'#5d7480'}">${t}</span>`;
+const tide=iso=>{const p=((Date.parse(iso)-Date.parse('2000-01-06'))/864e5%29.53+29.53)%29.53,q=p%14.765;return q<1.5||q>13.3?'대조기':q>=5.9&&q<=8.9?'소조기':'중조기'};
+function norm(i){return{half:i.predcNoonSeCd,fish:i.seafsTgfshNm,tide:i.tdlvHrCn,wmin:i.minWvhgt,wmax:i.maxWvhgt,tmin:i.minWtem,tmax:i.maxWtem,smin:i.minWspd,smax:i.maxWspd,cmin:i.minCrsp,cmax:i.maxCrsp,idx:i.totalIndex}}
+Object.assign(API,{base:'https://apis.data.go.kr/1192136/fcstFishingv2/GetFcstFishingApiServicev2',cfg:{useLive:false,key:''},cache:{},err:'',
+ fishingMock(b,iso){const[g]=FP[b.id],pl=FP[b.id][1],w=this.weather(b,iso),SE=['봄','여름','가을','겨울'],v=x=>+x.toFixed(1),c=hs(b.id+iso+'c');
+  return['오전','오후'].map((n,i)=>{const w2={...w,wave:w.wave*(i?1.15:.9),wind:w.wind*(i?1.1:.9)};return{seafsPstnNm:pl,lat:+b.la.toFixed(5),lot:+b.lo.toFixed(5),predcYmd:iso,predcNoonSeCd:n,seafsTgfshNm:g==='갯바위'?FT[b.c][SE.indexOf(seasonOf(iso))]:'-',tdlvHrCn:tide(iso),minWvhgt:v(w2.wave*.85),maxWvhgt:v(w2.wave*1.15),minWtem:v(w.sst-.8),maxWtem:v(w.sst+.4),minArtmp:v(w.temp-5),maxArtmp:v(w.temp),minCrsp:v(.2+c()*.2),maxCrsp:v(.4+c()*.4),minWspd:v(w2.wind*.85),maxWspd:v(w2.wind*1.15),totalIndex:lv(act('fish',w2))}})},
+ fishing(b,iso){const d=(Date.parse(iso)-Date.parse(this.today))/864e5;if(d<0||d>6)return null;return(this.cache[iso+b.id]||this.fishingMock(b,iso)).map(norm)},
+ async loadLive(b,dates){const[g,pl]=FP[b.id];try{for(const d of dates){const u=`${this.base}?serviceKey=${encodeURIComponent(this.cfg.key)}&type=json&reqDate=${d.replace(/-/g,'')}&gubun=${encodeURIComponent(g)}&placeName=${encodeURIComponent(pl)}&pageNo=1&numOfRows=10`,j=(await(await fetch(u)).json()).response,c=+j.header.resultCode;if(c!==0)throw new Error(ERRM[c]||j.header.resultMsg);this.cache[d+b.id]=[].concat(j.body.items.item)}}catch(e){this.err=e.message}}});
+function catchLine(s){const d=s.ds.find(x=>API.fishing(s.b,x)),it=d&&API.fishing(s.b,d)[0],se=seasonOf(s.ds[0]),sp=CATCH[s.b.c][se][0];
+ return it?`<b>바다낙시지수</b> ${ib(it.idx)} <small>${d.slice(5)} 오전 · 대상어 ${it.fish==='-'?sp:it.fish} · ${it.tide}</small>`:`<b>${se} 대표 수산물: ${sp}</b> <small>(낙시지수는 7일 이내 일정만 제공)</small>`}
+function fishSec(s){const b=s.b,rows=s.ds.flatMap(d=>{const it=API.fishing(b,d);return it?it.map(x=>`<tr><td>${d.slice(5)} ${x.half}</td><td>${ib(x.idx)}</td><td>${x.fish}</td><td>${x.tide}</td><td>${x.wmin}~${x.wmax}m</td><td>${x.tmin}~${x.tmax}℃</td><td>${x.smin}~${x.smax}m/s</td><td>${x.cmin}~${x.cmax}kn</td></tr>`):[`<tr><td>${d.slice(5)}</td><td colspan="7" class="mut">지수 미제공 (현재 일자 기준 7일 예측만 제공)</td></tr>`]}).join('');
+ return`<h3 style="margin-top:24px">바다낙시지수 <small>${b.g} · ${b.fp}</small></h3>${API.err?`<div class="demo">API 오류: ${API.err} → 데모 데이터로 대체했어요.</div>`:''}<div class="demo">공공데이터포털 바다낙시지수 조회 서비스 응답 구조 기준의 <b>데모 데이터</b>입니다. 실API 연동 시 이 표가 실데이터로 교체됩니다. 낙시 가능 여부의 안전을 보장하지 않으며 출조 전 기상특보를 확인하세요.</div><div class="tw"><table><tr><th>일시</th><th>지수</th><th>대상어</th><th>물때</th><th>파고</th><th>수온</th><th>풍속</th><th>유속</th></tr>${rows}</table></div>`}
+/* ---- 일러스트(실제 사진은 TourAPI 연동 시 교체) ---- */
+function art(b,H){const r=hs(b.id),sky={E:'#FFD9C7',W:'#FFC9A8',S:'#BFE6EF',J:'#C9F0E6'}[b.c],sea={E:'#0E7490',W:'#2A7F95',S:'#0891B2',J:'#14B8A6'}[b.c],sx=b.c==='E'?60+r()*60:b.c==='W'?280+r()*60:150+r()*100;
+ return`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" style="height:${H||'100%'}"><rect width="400" height="240" fill="${sky}"/><circle cx="${sx}" cy="${105+r()*10}" r="${22+r()*8}" fill="#FF8A65"/><rect y="120" width="400" height="80" fill="${sea}"/><path class="wv2" d="M0 150Q50 140 100 150T200 150T300 150T400 150T500 150T600 150T700 150T800 150" stroke="#fff" stroke-opacity=".55" fill="none" stroke-width="2"/><path d="M0 172Q80 164 160 172T320 170T400 172" stroke="#fff" stroke-opacity=".4" fill="none" stroke-width="2"/><ellipse cx="${60+r()*280}" cy="122" rx="${14+r()*20}" ry="7" fill="#164E63"/><path d="M0 200Q120 180 240 196T400 190V240H0Z" fill="#F5EFE6"/><path d="M0 222Q150 208 400 224V240H0Z" fill="#E8DCC6"/>${(()=>{const c=CATCH[b.c][seasonOf(days(Q||Q0)[0])],x=90+r()*150;return`<g transform="translate(${x},158) scale(.55)"><g class="jump" style="animation-delay:-${(r()*5).toFixed(1)}s">${SP(c[1],c[2])}</g></g><g transform="translate(${x+40},162)"><circle class="sp" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle class="sp" cx="-14" cy="-5" r="3" fill="#fff"/><circle class="sp" cx="14" cy="-8" r="2.5" fill="#fff"/></g>`})()}</svg>`}
+/* ---- UI ---- */
+const isF=id=>F.includes(id);
+function tf(id){F=isF(id)?F.filter(x=>x!==id):[...F,id];save('bb_fav',F);const y=scrollY;route();scrollTo(0,y)}
+function wxLine(s,q){const w=s.Wx[0],x=[`${w.k==='f'?'예보(데모)':'기후통계 추정(데모)'} ${s.ds[0].slice(5)}`,`${Math.round(w.temp)}℃`,`강수 ${Math.round(w.rain)}%`,`풍속 ${w.wind.toFixed(1)}m/s`,`파고 ${w.wave.toFixed(1)}m`];
+ if(q.purposes.includes('swim'))x.push(`수온 ${Math.round(w.sst)}℃`);if(q.purposes.includes('sun'))x.push(`구름 ${Math.round(w.cloud)}%`);if(q.purposes.includes('mud'))x.push(`간조 ${String(Math.round(hs(s.b.id+s.ds[0])()*5)+9).padStart(2,'0')}:20(데모)`);return x.join(' · ')}
+function card(s,q,i){const b=s.b;return`<article class="card"><div class="img">${art(b)}${b.d?'<span class="bd">지역상생 여행 · 발견되지 않은 매력</span>':''}<button class="fv" onclick="tf('${b.id}')" aria-label="찜">${isF(b.id)?'♥':'♡'}</button></div>
+<div class="cb"><div class="row"><div><h3>${i!=null?i+1+'. ':''}${b.n}</h3><small>${b.r} · ${CO[b.c]}</small></div><div class="score"><b>${s.tot}</b><span>/100</span></div></div>
+<div class="wx">${wxLine(s,q)}</div><div class="wx" style="background:transparent;border:1px dashed var(--line)">${catchLine(s)}</div><div class="rs">${reason(s,q)}</div><div class="tg">${b.t}</div>
+<div class="acts"><button class="btn g" onclick="tf('${b.id}')">${isF(b.id)?'찜 해제':'찜하기'}</button><button class="btn" onclick="location.hash='d-${b.id}'">상세보기</button></div></div></article>`}
+function sec(t,sub,body){return`<section class="sec"><div class="w"><h2>${t}</h2><p class="mut">${sub}</p>${body}</div></section>`}
+const pages={
+home(){const q=Q||Q0,sc=B.map(b=>score(b,q)),a=rank(q,'custom').slice(0,4),hid=sc.filter(s=>s.b.d).sort((x,y)=>(y.b.v[0]+y.b.v[2])-(x.b.v[0]+x.b.v[2])).slice(0,4);
+ return`<div class="hero"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3fd0"/><stop offset=".65" stop-color="#2d8cff"/><stop offset="1" stop-color="#8fdcff"/></linearGradient></defs><rect width="800" height="400" fill="url(#sk)"/><polygon points="520,0 600,0 380,250 270,250" fill="#fff" opacity=".1"/><polygon points="680,0 730,0 560,250 480,250" fill="#fff" opacity=".08"/><path d="M560 60q10-10 20 0q10-10 20 0M610 85q8-8 16 0q8-8 16 0M700 50q8-8 16 0q8-8 16 0" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="650" cy="170" r="84" fill="#fff" opacity=".16"/><circle cx="650" cy="170" r="44" fill="#FF8A65"/><rect y="215" width="800" height="140" fill="#0891B2"/><path class="wv b" d="M0 250Q100 226 200 250T400 250T600 250T800 250T1000 250T1200 250T1400 250T1600 250V400H0Z" fill="#22A7C4"/><path class="wv" d="M0 285Q100 262 200 285T400 285T600 285T800 285T1000 285T1200 285T1400 285T1600 285V400H0Z" fill="#67D0E4"/><path class="wv" d="M0 285Q100 262 200 285T400 285T600 285T800 285T1000 285T1200 285T1400 285T1600 285" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/><g transform="translate(400,290) scale(1.9)"><g class="jump">${SP('marlin','#7FB2D3')}</g></g>${Array.from({length:16},(_,i)=>`<circle class="bb" cx="${(i*53+20)%800}" cy="${270+(i*41)%110}" r="${2+i%4}" fill="#fff" style="animation-delay:-${(i*.75).toFixed(1)}s"/>`).join('')}<g transform="translate(560,268)"><circle class="sp" r="18" fill="none" stroke="#fff" stroke-width="3"/><circle class="sp" cx="-26" cy="-8" r="5" fill="#fff"/><circle class="sp" cx="24" cy="-14" r="4" fill="#fff"/></g><path d="M0 340Q200 315 400 340T800 336V400H0Z" fill="#fff" fill-opacity=".25"/></svg>
+<div class="w"><h1>이번 여행, 어떤 바다를 만나고 싶나요?</h1><p>당신의 취향과 여행날의 날씨를 분석해 딱 맞는 바다를 찾아드려요.</p><button class="btn o" onclick="start()">나에게 맞는 바다 찾기</button></div><div class="hud"><small>TODAY'S CATCH</small><b>${a[0].b.n}</b><span>적합도 ${a[0].tot}점 · ${a[0].b.r}</span><span>${catchLine(a[0])}</span></div></div>`+
+ sec('이번 계절에 떠나기 좋은 바다',`${seasonOf(days(q)[0])} · ${days(q)[0]} 여행 기준 (${q===Q0?'기본 조건':'내 조건'})`,`<div class="grid">${a.map(s=>card(s,q)).join('')}</div>`)+
+ sec('아직 발견하지 못한 숨은 바다','한적하고 자연 그대로의 매력을 가진 바다','<div class="grid">'+hid.map(s=>card(s,q)).join('')+'</div>')+
+ sec('여행 테마별 추천 바다','테마를 누르면 바로 추천받아요',P.map(p=>`<button class="chip" onclick="theme('${p}')">${PL[p]}</button>`).join(''))+
+ sec('바다봐!가 만들어가는 지역상생 여행','여행이 머문 자리에 지역의 이야기가 남도록','<div class="two"><div class="demo">유명 해변과 비슷한 만족도를 주는 바다가 있다면, 덜 알려진 곳을 먼저 소개해요. 만족도는 그대로, 새로운 발견은 더하는 방식이에요.</div><div class="demo">비수기에도 즐길 수 있는 일출·일몰·산책·힐링 여행으로 해안 지역의 사계절 방문을 응원해요.</div></div>')},
+wizard(){if(!W)W=JSON.parse(JSON.stringify(Q||{...Q0,mode:'season',start:'',end:'',purposes:[]}));const t=['언제 떠나시나요?','누구와 떠나시나요?','어떤 여행을 원하시나요? (복수 선택)','어떤 분위기의 바다를 좋아하시나요? (복수 선택)','추가 여행 조건'];let b='';
+ if(step===0)b=`<div><button class="chip ${W.mode==='date'?'on':''}" onclick="W.mode='date';route()">날짜 선택</button><button class="chip ${W.mode==='season'?'on':''}" onclick="W.mode='season';route()">아직 미정 (계절 선택)</button></div>`+(W.mode==='date'?`<p>시작일 <input type="date" value="${W.start}" min="2026-11-30" onchange="W.start=this.value;if(!W.end||W.end<W.start)W.end=W.start"> 종료일 <input type="date" value="${W.end}" min="2026-11-30" onchange="W.end=this.value"></p><small>최대 7일까지 분석해요. 예보 제공 범위(오늘부터 10일) 밖은 기후통계 추정으로 표시돼요.</small>`:Object.keys(SR).map(s=>`<button class="chip ${W.season===s?'on':''}" onclick="W.season='${s}';route()">${s}</button>`).join(''));
+ if(step===1)b=CL.map((c,i)=>`<button class="chip ${W.comp===i?'on':''}" onclick="W.comp=${i};route()">${c}</button>`).join('');
+ if(step===2)b=P.map(p=>`<button class="chip ${W.purposes.includes(p)?'on':''}" onclick="tg('purposes','${p}')">${PL[p]}</button>`).join('');
+ if(step===3)b=VL.map((v,i)=>`<button class="chip ${W.vibes.includes(i)?'on':''}" onclick="tg('vibes',${i})">${v}</button>`).join('');
+ if(step===4)b=`<p><b>선호 지역</b></p>`+[['any','상관없음'],['E','동해안'],['W','서해안'],['S','남해안'],['J','제주']].map(([k,v])=>`<button class="chip ${W.region===k?'on':''}" onclick="W.region='${k}';route()">${v}</button>`).join('')+`<p><b>이동수단</b></p>`+[['car','자가용'],['bus','대중교통'],['any','상관없음']].map(([k,v])=>`<button class="chip ${W.move===k?'on':''}" onclick="W.move='${k}';route()">${v}</button>`).join('');
+ return`<div class="w" style="padding-top:30px;padding-bottom:30px;max-width:760px"><small>STEP ${step+1} / 5</small><div class="pg"><i style="width:${(step+1)*20}%"></i></div><h2 style="margin-bottom:16px">${t[step]}</h2>${b}<div style="margin-top:30px;display:flex;gap:10px">${step?'<button class="btn g" onclick="step--;route()">이전</button>':''}<button class="btn ${step===4?'o':''}" onclick="nx()">${step===4?'나에게 맞는 바다 찾기':'다음'}</button></div></div>`},
+results(){if(!Q){location.hash='wizard';return''}const ds=days(Q),top=rank(Q,sort),ps=Q.purposes.length?Q.purposes:['walk','rest'],hasC=ds.some(d=>API.kind(d)==='c'),hasF=ds.some(d=>API.kind(d)==='f');
+ const tags=[Q.mode==='date'?`${ds[0]} ~ ${ds[ds.length-1]}`:Q.season,CL[Q.comp],...Q.purposes.map(p=>PL[p]),...Q.vibes.map(i=>VL[i]),Q.region==='any'?'지역 무관':CO[Q.region],Q.move==='car'?'자가용':Q.move==='bus'?'대중교통':'이동수단 무관'];
+ return`<div class="w" style="padding-top:28px;padding-bottom:30px"><h2>${seasonOf(ds[0])}, ${CT[Q.comp]} 떠나는 ${PL[ps[0]]} 여행. 이런 바다는 어떠세요?</h2><div style="margin:10px 0">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+<div class="demo">${hasF?'예보(데모) ':''}${hasC?'기후통계 추정(데모) ':''}— 날씨와 점수는 모두 데모 데이터입니다. 실제 예보 제공 기간을 벗어난 날짜는 기후 통계 기반 추정치로 구분해 표시해요. 최고점과 5점 이내인 바다끼리는 지역상생 관점에서 인구감소지역 관광지를 먼저 보여드려요.</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center"><select onchange="sort=this.value;route()">${[['custom','맞춤 추천순'],['wea','기상 적합도순'],['taste','취향 적합도순'],['reg','지역상생 추천순']].map(([k,v])=>`<option value="${k}" ${sort===k?'selected':''}>${v}</option>`).join('')}</select>
+<button class="chip ${view==='list'?'on':''}" style="margin:0" onclick="view='list';route()">리스트</button><button class="chip ${view==='map'?'on':''}" style="margin:0" onclick="view='map';route()">지도</button><button class="btn g" onclick="W=null;step=0;location.hash='wizard'">조건 수정</button></div>
+${view==='list'?`<div class="grid">${top.map((s,i)=>card(s,Q,i)).join('')}</div>`:map(top)}
+<details style="margin-top:24px"><summary>점수 산출 보기 (1위 기준)</summary><p class="mut">여행 목적 30 + 기상환경 30 + 취향 20 + 동반자 15 + 접근성 5 = 100점. 지역소멸 위험도는 점수에 합산하지 않고 유사 적합도 구간의 노출 순서에만 사용해요.</p></details></div>`},
+browse(){const q=Q||Q0;return`<div class="w" style="padding-top:28px"><h2>전국 바다 둘러보기</h2><p class="mut">데모 데이터 ${B.length}곳 · ${days(q)[0]} 기준 날씨</p></div>`+`<div class="w" style="padding-bottom:30px"><div class="grid">${B.map(b=>card(score(b,q),q)).join('')}</div></div>`},
+fav(){const q=Q||Q0,L=B.filter(b=>isF(b.id));return`<div class="w" style="padding-top:28px;padding-bottom:40px"><h2>찜한 여행지</h2>${L.length?`<div class="grid" style="margin-top:16px">${L.map(b=>card(score(b,q),q)).join('')}</div>`:'<p class="mut">아직 찜한 바다가 없어요. 마음에 드는 바다의 ♡를 눌러보세요.</p><button class="btn" onclick="start()">나에게 맞는 바다 찾기</button>'}</div>`},
+about(){return`<div class="w" style="padding-top:28px;padding-bottom:30px;max-width:760px"><h2>바다봐! — 유명한 바다 말고, 나에게 맞는 바다.</h2><p>여행 일정·동반자·목적·취향과 여행일의 기상·해양환경을 함께 분석해 해안 관광지를 추천해요.</p><p><b>지역상생 로직:</b> 기본 여행 적합도를 먼저 계산한 뒤, 최고점과 5점 이내의 관광지끼리는 인구감소지역 관광지를 먼저 노출해요. 만족도를 해치면서까지 추천하지 않아요.</p><p><b>연동 예정 데이터:</b> 기상청 해수욕장 날씨·단기/중기예보, 해수부 해수욕장 정보, 국립해양조사원 조석, 한국관광공사 TourAPI, 행안부 인구감소지역, KOSIS. 바다낙시지수 조회 서비스(GetFcstFishingApiServicev2)는 응답 구조를 그대로 따른 데모 데이터로 동작하며 <code>API</code> 모듈만 교체하면 돼요.</p><div class="demo">모든 수치는 데모 데이터입니다. 활동 적합도는 참고 정보이며 안전을 보장하지 않아요.</div></div>`}};
+function detail(id){const b=B.find(x=>x.id===id);if(!b)return'<div class="w" style="padding:40px 20px"><h2>관광지를 찾을 수 없어요</h2><button class="btn" onclick="location.hash=\'home\'">홈으로</button></div>';
+ const q=Q||Q0,s=score(b,q),sw=s.ds.some(d=>{const m=+d.slice(5,7);return m===7||m===8});
+ const bars=[['여행 목적',s.pur,30],['기상환경',s.wea,30],['개인 취향',s.vb,20],['동반자',s.co,15],['접근성',s.acc,5]].map(([n,v,m])=>`<p style="margin:8px 0 2px">${n} <small>${Math.round(v)}/${m}</small></p><div class="bar"><i style="width:${v/m*100}%"></i></div>`).join('');
+ const acts=['walk','sun','photo','swim','surf','fish','mud','food','rest'].map(a=>{const v=avg(s.Wx.map(w=>act(a,w))),sc=v*b.p[a]/9;return`<tr><td>${PL[a]}</td><td><span class="kb ${sc<40?'e':''}">${lab(sc)}</span></td></tr>`}).join('');
+ const rows=s.Wx.map((w,i)=>`<tr><td>${s.ds[i].slice(5)}</td><td><span class="kb ${w.k==='f'?'':'e'}">${w.k==='f'?'예보':'통계추정'}</span></td><td>${w.rain>=60?'비':w.cloud>=60?'흐림':'맑음'}</td><td>${Math.round(w.temp)}℃</td><td>${Math.round(w.rain)}%</td><td>${w.wind.toFixed(1)}m/s</td><td>${w.wave.toFixed(1)}m</td><td>${Math.round(w.sst)}℃</td></tr>`).join('');
+ return`<div class="img" style="height:280px">${art(b)}</div><div class="w" style="padding-top:24px;padding-bottom:40px"><button class="btn g" onclick="history.back()">← 뒤로</button>
+<div class="row" style="margin-top:14px"><div><h2>${b.n}</h2><span class="mut">${b.r} · ${CO[b.c]} · ${b.t}</span></div><div class="score"><b style="font-size:36px">${s.tot}</b><span>/100</span></div></div>
+<p>${b.f}</p><div class="wx" style="margin:10px 0">${catchLine(s)}<br><small>${CO[b.c]} 사계절: ${Object.entries(CATCH[b.c]).map(([k,v])=>k+' '+v[0]).join(' · ')}</small></div>${b.d?'<span class="bd" style="position:static;display:inline-block">지역상생 여행 · 발견되지 않은 매력</span>':''}
+<div class="demo">시설·점수·지역 구분 등은 데모 데이터입니다. 이미지는 일러스트이며 TourAPI 연동 시 실제 사진으로 대체됩니다.</div>
+<div class="two"><div><h3>개인 맞춤 추천 이유</h3><p>${reason(s,q)}</p><h3 style="margin-top:20px">여행 적합도 세부 분석</h3>${bars}
+<h3 style="margin-top:20px">해수욕장 이용 안내</h3><p>${sw?'여행일이 개장 기간(데모: 7~8월)에 포함돼요. 안전요원 운영시간과 입수 가능 구역을 현장에서 꼭 확인하세요.':'여행일이 개장 기간(데모: 7~8월) 밖이에요. 입수는 권장하지 않아요.'} 기상특보·높은 파도 시에는 해안 활동을 삼가세요.</p></div>
+<div><h3>목적별 활동 적합도</h3><table>${acts}</table><small>활동 적합도는 참고 정보이며 안전을 보장하는 지표가 아닙니다.</small>
+<h3 style="margin-top:20px">위치</h3>${map([s],true)}</div></div>
+<h3 style="margin-top:24px">일자별 기상 (데모)</h3><div class="tw"><table><tr><th>날짜</th><th>구분</th><th>하늘</th><th>기온</th><th>강수</th><th>풍속</th><th>파고</th><th>수온</th></tr>${rows}</table></div>
+${fishSec(s)}<div class="two" style="margin-top:24px"><div><h3>주변 관광지</h3><p>${b.x[0].replaceAll('·',' · ')}</p><h3>음식점·특산품</h3><p>${b.x[1].replaceAll('·',' · ')}</p></div>
+<div><h3>이 여행이 지역에 갖는 의미</h3><p>${b.d?`${b.r}은(는) 방문객의 소비가 지역 상권과 일자리에 직접 닿는 곳이에요. 비수기에 찾는 발걸음은 사계절 관광의 가능성을 키워줘요.`:'이미 많은 분이 찾는 곳이에요. 평일·비수기 방문과 주변 로컬 상점 이용으로 지역과 더 가까이 만날 수 있어요.'}</p></div></div>
+<button class="btn ${isF(b.id)?'g':'o'}" onclick="tf('${b.id}')">${isF(b.id)?'찜 해제':'찜하기'}</button></div>`}
+function map(L,one){const X=lo=>(lo-125.8)*100,Y=la=>(38.6-la)*93,ids=L.map(s=>s.b.id);
+ return`<div style="background:var(--sand);border-radius:14px;padding:8px;${one?'':'max-width:520px'}"><svg viewBox="0 0 440 520" style="width:100%;height:auto"><polygon points="${[[126.3,34.4],[126.5,35.2],[126.4,36.0],[126.6,36.9],[126.8,37.6],[127.5,38.0],[128.4,38.6],[129.4,37.0],[129.45,36.0],[129.4,35.3],[128.9,35.0],[127.7,34.7],[126.9,34.3]].map(p=>X(p[1])+','+Y(p[0])).join(' ')}" fill="var(--card)" stroke="var(--line)"/><ellipse cx="${X(126.55)}" cy="${Y(33.4)}" rx="32" ry="12" fill="var(--card)" stroke="var(--line)"/>
+${B.filter(b=>!ids.includes(b.id)).map(b=>`<circle cx="${X(b.lo)}" cy="${Y(b.la)}" r="4" fill="var(--mut)" opacity=".4"/>`).join('')}
+${L.map((s,i)=>`<g onclick="location.hash='d-${s.b.id}'" style="cursor:pointer"><circle cx="${X(s.b.lo)}" cy="${Y(s.b.la)}" r="12" fill="${s.b.d?'#FF8A65':'#0891B2'}"/><text x="${X(s.b.lo)}" y="${Y(s.b.la)+4}" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">${one?'●':i+1}</text><text x="${X(s.b.lo)+16}" y="${Y(s.b.la)+4}" font-size="11" fill="var(--fg)">${s.b.n.replace('해수욕장','')}</text></g>`).join('')}</svg>
+<small>개략도(데모). 주황=지역상생 여행 배지 관광지. 지도 API 연동 시 OpenStreetMap으로 대체됩니다.</small></div>`}
+/* ---- actions & router ---- */
+function start(){W=null;step=0;location.hash='wizard'}
+function theme(p){Q={...Q0,purposes:[p]};save('bb_q',Q);location.hash='results'}
+function tg(k,v){const a=W[k];a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);route()}
+function nx(){if(step===0&&W.mode==='date'&&(!W.start||W.end<W.start)){alert('여행 시작일과 종료일을 확인해 주세요.');return}
+ if(step<4){step++;route();scrollTo(0,0);return}Q=JSON.parse(JSON.stringify(W));save('bb_q',Q);location.hash='results'}
+function route(){const h=location.hash.slice(1)||'home',a=$('#app');$('#fc').textContent=F.length?`(${F.length})`:'';
+ try{a.innerHTML=h.startsWith('d-')?detail(h.slice(2)):(pages[h]||pages.home)()}catch(e){a.innerHTML='<div class="w" style="padding:40px 20px"><h2>데이터를 불러오지 못했어요</h2><p class="mut">잠시 후 다시 시도해 주세요.</p><button class="btn" onclick="location.hash=\'home\'">홈으로</button></div>'}}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+</script></body></html>
