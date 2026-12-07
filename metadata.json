@@ -1,0 +1,6 @@
+{
+  "name": "바다봐! – 맞춤 해안 관광지 추천 (PoC)",
+  "description": "취향과 여행일의 날씨를 분석해 딱 맞는 바다를 추천하고 안내 챗봇으로 궁금한 점을 물어볼 수 있는 해안 관광지 추천 웹앱입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
